@@ -4,7 +4,7 @@ One-page design record covering threat model, detection policy, framework choice
 
 ## 1. Threat Model & Explicit Blind Spots
 
-**In scope:** Prevent accidental leakage of structured Thai/English customer identifiers (`THAI_ID`, `THAI_LASER_CODE`, `PHONE`, `BANK_ACCT`, `EMAIL`) in `messages[*].content` when internal apps call third-party OpenAI-compatible LLM APIs, and prevent raw PII from leaking into application logs or error traces.
+**In scope:** Prevent accidental leakage of structured Thai/English customer identifiers (`THAI_ID`, `THAI_LASER_CODE`, `PHONE`, `BANK_ACCT`, `EMAIL`) in `messages[*].content`, `messages[*].name`, and top-level `user` fields when internal apps call third-party OpenAI-compatible LLM APIs, and prevent raw PII from leaking into application logs or error traces.
 
 **Explicitly out of scope (known blind spots):**
 - **Unstructured PII (Thai person names, home addresses, medical notes):** Requires a Thai NER model (e.g. WangchanBERTa / spaCy) with ~50–300 ms latency, heavier deployment footprint, and higher false positives on product/brand names.

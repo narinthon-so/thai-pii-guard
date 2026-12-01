@@ -1,5 +1,9 @@
 # thai-pii-guard
 
+[![CI](https://github.com/narinthon-so/thai-pii-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/narinthon-so/thai-pii-guard/actions/workflows/ci.yml)
+![Node 22+](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 **Thai banking, fintech, and retail teams can't send raw customer PII to third-party LLMs.**
 
 `thai-pii-guard` is a lightweight, OpenAI-compatible TypeScript HTTP proxy (`POST /v1/chat/completions`) that deterministically detects and reversibly masks Thai/English PII before requests leave your network, restores original values on the way back, routes around upstream failures with model fallback, and enforces a zero-leak CI evaluation gate.

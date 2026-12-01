@@ -2,6 +2,12 @@
   "name": "thai-pii-guard",
   "version": "0.1.0",
   "description": "OpenAI-compatible TypeScript LLM proxy with deterministic Thai/EN PII reversible masking, fallback routing, zero-PII telemetry, and CI eval gates",
+  "license": "MIT",
+  "author": "Narinthon Sonchaiyaphum",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/narinthon-so/thai-pii-guard.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
