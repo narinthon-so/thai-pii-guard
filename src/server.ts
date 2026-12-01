@@ -4,6 +4,15 @@ import { loadConfig } from './config.js';
 const config = loadConfig();
 const app = buildApp({ config });
 
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    app.close().then(
+      () => process.exit(0),
+      () => process.exit(1),
+    );
+  });
+}
+
 try {
   await app.listen({ port: config.port, host: config.host });
 } catch (err) {
