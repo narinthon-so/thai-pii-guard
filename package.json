@@ -1,0 +1,31 @@
+{
+  "name": "thai-pii-guard",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible TypeScript LLM proxy with deterministic Thai/EN PII reversible masking, fallback routing, zero-PII telemetry, and CI eval gates",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx eval/run.ts",
+    "eval:check": "tsx eval/run.ts --check"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8",
+    "fastify-type-provider-zod": "^7.0.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
