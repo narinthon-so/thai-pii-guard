@@ -33,10 +33,10 @@ const THAI_BANK_KEYWORDS = [
 const EN_BANK_WORD_PATTERN =
   /(?<![a-z])(?:transfer to|promptpay|krungsri|kasikorn|account|kbank|cimb|acct|bank|a\/c|iban|scb|bbl|ktb|bay|ttb|gsb|uob)(?![a-z])/gi;
 
-const THAI_PHONE_KEYWORDS = ['เบอร์', 'โทร'] as const;
+const THAI_PHONE_KEYWORDS = ['เบอร์', 'โทร', 'ติดต่อ'] as const;
 
 const EN_PHONE_WORD_PATTERN =
-  /(?<![a-z])(?:mobile|phone|call|tel)(?![a-z])/gi;
+  /(?<![a-z])(?:mobile|phone|contact|call|tel)(?![a-z])/gi;
 
 interface KeywordMatch {
   start: number;
@@ -79,9 +79,23 @@ function minEffectiveDistance(
   enPattern: RegExp,
 ): number | null {
   const beforeStart = Math.max(0, spanStart - BEFORE_WINDOW);
-  const beforeSlice = text.slice(beforeStart, spanStart);
+  let beforeSlice = text.slice(beforeStart, spanStart);
+  const lastNewlineBefore = beforeSlice.lastIndexOf('\n');
+  if (lastNewlineBefore !== -1) {
+    // Keep same-line context; only cross a newline if the current line has no non-whitespace label before the span
+    const sameLineBefore = beforeSlice.slice(lastNewlineBefore + 1);
+    if (sameLineBefore.trim().length > 0) {
+      beforeSlice = sameLineBefore;
+    }
+  }
+
   const afterEnd = Math.min(text.length, spanEnd + AFTER_WINDOW);
-  const afterSlice = text.slice(spanEnd, afterEnd);
+  let afterSlice = text.slice(spanEnd, afterEnd);
+  const firstNewlineAfter = afterSlice.indexOf('\n');
+  if (firstNewlineAfter !== -1) {
+    // Never let a label on the next line steal a number from the current line
+    afterSlice = afterSlice.slice(0, firstNewlineAfter);
+  }
 
   let best: number | null = null;
 
