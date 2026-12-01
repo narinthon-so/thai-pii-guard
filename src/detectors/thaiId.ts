@@ -1,7 +1,7 @@
 import type { DetectedSpan } from '../types.js';
 
 const THAI_ID_PATTERN =
-  /(?<!\d)(?:[1-8]-\d{4}-\d{5}-\d{2}-\d|[1-8] \d{4} \d{5} \d{2} \d|[1-8]\d{12})(?!\d)/g;
+  /(?<!\d[-.])(?<!\d)(?:[1-8]-\d{4}-\d{5}-\d{2}-\d|[1-8] \d{4} \d{5} \d{2} \d|[1-8]\d{12})(?!\d)(?![.-]\d)/g;
 
 /**
  * Validate a 13-digit Thai national ID against DOPA Mod-11 checksum and leading digit rules.

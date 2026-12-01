@@ -1,7 +1,8 @@
 import type { DetectedSpan } from '../types.js';
 
+// Disjoint character classes guarantee linear-time O(n) matching (no ReDoS backtracking).
 const EMAIL_PATTERN =
-  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9](?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])/g;
+  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@(?:[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])/g;
 
 export function detectEmail(text: string): DetectedSpan[] {
   const spans: DetectedSpan[] = [];

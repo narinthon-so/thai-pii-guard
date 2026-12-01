@@ -67,7 +67,7 @@ function definedOnly<T extends object>(obj: T | undefined): Partial<T> {
 
 function aggregateOutputCheck(results: OutputCheckResult[]): OutputCheckResult {
   const leakedSpans = results.flatMap((r) => r.leakedSpans);
-  const phantomTokens = results.flatMap((r) => r.phantomTokens);
+  const phantomTokens = Array.from(new Set(results.flatMap((r) => r.phantomTokens)));
   const status: OutputCheckResult['status'] =
     leakedSpans.length > 0 && phantomTokens.length > 0
       ? 'both'

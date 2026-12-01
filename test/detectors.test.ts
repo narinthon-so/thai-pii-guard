@@ -197,4 +197,13 @@ describe('detectPii overlap resolution', () => {
       expect(spans[i]!.start).toBeGreaterThanOrEqual(spans[i - 1]!.end);
     }
   });
+
+  it('guards against ReDoS on long email-like input and ignores extended hyphenated IDs', () => {
+    const t0 = performance.now();
+    const evil = `${'a.'.repeat(25_000)}!`;
+    expect(detectPii(evil)).toEqual([]);
+    expect(performance.now() - t0).toBeLessThan(100);
+
+    expect(detectPii('serial 1-1007-01234-56-1-99')).toEqual([]);
+  });
 });
