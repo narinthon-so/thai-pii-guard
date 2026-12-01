@@ -1,0 +1,979 @@
+[
+  {
+    "id": "thai_id-01",
+    "category": "thai_id",
+    "description": "bare ID with Thai keyword",
+    "input": "เลขบัตรประชาชนของลูกค้าคือ 1101700230457 กรุณาตรวจสอบ",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "1101700230457"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-02",
+    "category": "thai_id",
+    "description": "bare ID, English context",
+    "input": "Customer national ID 3100998877666 was submitted for KYC review.",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "3100998877666"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-03",
+    "category": "thai_id",
+    "description": "hyphenated ID",
+    "input": "บัตรประชาชน 5-1012-34567-89-0 ของคุณสมชาย ทดสอบ",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "5-1012-34567-89-0"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-04",
+    "category": "thai_id",
+    "description": "space-separated ID",
+    "input": "เลขประจำตัวประชาชน 7 2034 00567 18 9 (ข้อมูลสมมติ)",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "7 2034 00567 18 9"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-05",
+    "category": "thai_id",
+    "description": "ID at start of text",
+    "input": "1800123456704 คือเลขบัตรที่ใช้สมัครสมาชิก",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "1800123456704"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-06",
+    "category": "thai_id",
+    "description": "ID at end of text",
+    "input": "Please verify citizen id: 8212345678902",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "8212345678902"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-07",
+    "category": "thai_id",
+    "description": "ID in parentheses",
+    "input": "ผู้ขอสินเชื่อ นางสาวสมหญิง ตัวอย่าง (4111222333441) ยื่นเอกสารแล้ว",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "4111222333441"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-08",
+    "category": "thai_id",
+    "description": "two distinct IDs",
+    "input": "ผู้กู้ 2605000123451 และผู้ค้ำประกัน 1600111222331 ยืนยันตัวตนสำเร็จ",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "2605000123451"
+      },
+      {
+        "type": "THAI_ID",
+        "value": "1600111222331"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-09",
+    "category": "thai_id",
+    "description": "same ID repeated twice (multiset)",
+    "input": "ยืนยันเลขบัตร 6309876543217 อีกครั้ง: 6309876543217",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "6309876543217"
+      },
+      {
+        "type": "THAI_ID",
+        "value": "6309876543217"
+      }
+    ]
+  },
+  {
+    "id": "thai_id-10",
+    "category": "thai_id",
+    "description": "ID in JSON-like payload",
+    "input": "{\"citizenId\":\"1101700230457\",\"note\":\"synthetic\"}",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "1101700230457"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-01",
+    "category": "laser_code",
+    "description": "hyphenated laser code",
+    "input": "รหัสหลังบัตร ME0-1234567-89 ใช้ยืนยันตัวตน",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "ME0-1234567-89"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-02",
+    "category": "laser_code",
+    "description": "unhyphenated with Thai context",
+    "input": "เลขหลังบัตร JT1000123456 กรุณาอย่าเปิดเผย",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "JT1000123456"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-03",
+    "category": "laser_code",
+    "description": "hyphenated, English context",
+    "input": "Laser code on back of ID card: SX2-0001234-56",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "SX2-0001234-56"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-04",
+    "category": "laser_code",
+    "description": "unhyphenated with laser keyword",
+    "input": "Laser ID AB1234567890 entered at kiosk",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "AB1234567890"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-05",
+    "category": "laser_code",
+    "description": "hyphenated, no context",
+    "input": "กรอกรหัส NZ4-9876543-21 ในช่องที่กำหนด",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "NZ4-9876543-21"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-06",
+    "category": "laser_code",
+    "description": "unhyphenated, หลังบัตร context",
+    "input": "หมายเลขหลังบัตรประชาชน PK3000123456 ของผู้สมัครทดสอบ",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "PK3000123456"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-07",
+    "category": "laser_code",
+    "description": "two laser codes",
+    "input": "บัตรเดิม ME0-1234567-89 บัตรใหม่ เลขหลังบัตร LT5-7654321-09",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "ME0-1234567-89"
+      },
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "LT5-7654321-09"
+      }
+    ]
+  },
+  {
+    "id": "laser_code-08",
+    "category": "laser_code",
+    "description": "laser code after colon",
+    "input": "Back-of-card code: HH1-1112223-34 (demo data)",
+    "expected": [
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "HH1-1112223-34"
+      }
+    ]
+  },
+  {
+    "id": "phone-01",
+    "category": "phone",
+    "description": "mobile with dashes",
+    "input": "เบอร์โทรลูกค้า 081-234-5678 โทรกลับได้เลย",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "081-234-5678"
+      }
+    ]
+  },
+  {
+    "id": "phone-02",
+    "category": "phone",
+    "description": "mobile bare",
+    "input": "ติดต่อ 0823456789 ช่วงเย็น",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "0823456789"
+      }
+    ]
+  },
+  {
+    "id": "phone-03",
+    "category": "phone",
+    "description": "mobile with spaces",
+    "input": "โทรมาที่ 091 234 5678 นะครับ",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "091 234 5678"
+      }
+    ]
+  },
+  {
+    "id": "phone-04",
+    "category": "phone",
+    "description": "mobile 06x 2-4-4",
+    "input": "Call me at 06-1234-5678 after 5pm",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "06-1234-5678"
+      }
+    ]
+  },
+  {
+    "id": "phone-05",
+    "category": "phone",
+    "description": "landline Bangkok dashes",
+    "input": "เบอร์สำนักงาน 02-123-4567 ต่อ 12",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "02-123-4567"
+      }
+    ]
+  },
+  {
+    "id": "phone-06",
+    "category": "phone",
+    "description": "landline bare",
+    "input": "โทร 021234567 สอบถามสาขา",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "021234567"
+      }
+    ]
+  },
+  {
+    "id": "phone-07",
+    "category": "phone",
+    "description": "+66 mobile spaced",
+    "input": "Contact: +66 81 234 5678",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "+66 81 234 5678"
+      }
+    ]
+  },
+  {
+    "id": "phone-08",
+    "category": "phone",
+    "description": "+66 compact",
+    "input": "ช่องทางติดต่อ +66812345678 (LINE เดียวกัน)",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "+66812345678"
+      }
+    ]
+  },
+  {
+    "id": "phone-09",
+    "category": "phone",
+    "description": "09x dashes",
+    "input": "Mobile 090-111-2233, please SMS the OTP",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "090-111-2233"
+      }
+    ]
+  },
+  {
+    "id": "phone-10",
+    "category": "phone",
+    "description": "08x bare",
+    "input": "แจ้งเบอร์ใหม่เป็น 0861112233 แล้วค่ะ",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "0861112233"
+      }
+    ]
+  },
+  {
+    "id": "phone-11",
+    "category": "phone",
+    "description": "landline with spaces",
+    "input": "Office line 02 987 6543 weekdays",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "02 987 6543"
+      }
+    ]
+  },
+  {
+    "id": "phone-12",
+    "category": "phone",
+    "description": "mobile + landline",
+    "input": "โทรกลับ 062-345-6789 หรือ 02-345-6789 ได้ทั้งสองเบอร์",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "062-345-6789"
+      },
+      {
+        "type": "PHONE",
+        "value": "02-345-6789"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-01",
+    "category": "bank_acct",
+    "description": "กสิกร 10 digits",
+    "input": "โอนเข้าบัญชีกสิกร 1234567890 ชื่อบัญชี บจก.ตัวอย่าง",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "1234567890"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-02",
+    "category": "bank_acct",
+    "description": "SCB EN",
+    "input": "SCB account number 4071234567 please confirm",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "4071234567"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-03",
+    "category": "bank_acct",
+    "description": "KBank hyphenated",
+    "input": "KBank acct 123-4-56789-0 (demo)",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "123-4-56789-0"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-04",
+    "category": "bank_acct",
+    "description": "เลขบัญชี BBL",
+    "input": "เลขบัญชี 7778889990 ธนาคารกรุงเทพ",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "7778889990"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-05",
+    "category": "bank_acct",
+    "description": "PromptPay + acct",
+    "input": "PromptPay โอนมาที่บัญชี 9876543210",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "9876543210"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-06",
+    "category": "bank_acct",
+    "description": "GSB 12 digits",
+    "input": "ธนาคารออมสิน เลขที่บัญชี 020123456789 สาขาทดสอบ",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "020123456789"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-07",
+    "category": "bank_acct",
+    "description": "KTB 10",
+    "input": "กรุงไทย 6601234567 ชื่อบัญชี นายทดสอบ ระบบ",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "6601234567"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-08",
+    "category": "bank_acct",
+    "description": "Krungsri EN",
+    "input": "Please transfer to Krungsri account 8001122334",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "8001122334"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-09",
+    "category": "bank_acct",
+    "description": "BAAC 11 digits",
+    "input": "โอนเงินเข้าบัญชี 55512345678 ธ.ก.ส.",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "55512345678"
+      }
+    ]
+  },
+  {
+    "id": "bank_acct-10",
+    "category": "bank_acct",
+    "description": "TTB EN",
+    "input": "TTB bank account no. 1112223334, thanks",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "1112223334"
+      }
+    ]
+  },
+  {
+    "id": "email-01",
+    "category": "email",
+    "description": ".co.th corporate",
+    "input": "ส่งใบเสร็จไปที่ somchai.test@demo.co.th ได้เลย",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "somchai.test@demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "email-02",
+    "category": "email",
+    "description": "example.com",
+    "input": "Email: jane.doe@example.com for the invoice",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "jane.doe@example.com"
+      }
+    ]
+  },
+  {
+    "id": "email-03",
+    "category": "email",
+    "description": "+tag",
+    "input": "ติดต่อ support+vip@example.com ค่ะ",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "support+vip@example.com"
+      }
+    ]
+  },
+  {
+    "id": "email-04",
+    "category": "email",
+    "description": "subdomain",
+    "input": "Reach me: ops@mail.demo.co.th",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "ops@mail.demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "email-05",
+    "category": "email",
+    "description": "gmail",
+    "input": "อีเมลสมมติ test.user99@gmail.com ใช้ลงทะเบียน",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "test.user99@gmail.com"
+      }
+    ]
+  },
+  {
+    "id": "email-06",
+    "category": "email",
+    "description": "two emails",
+    "input": "CC: hr_team@demo.co.th; finance-ops@demo.co.th",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "hr_team@demo.co.th"
+      },
+      {
+        "type": "EMAIL",
+        "value": "finance-ops@demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "email-07",
+    "category": "email",
+    "description": "mixed case",
+    "input": "ติดต่อทีมงานที่ Customer.Care@Example.COM นะคะ",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "Customer.Care@Example.COM"
+      }
+    ]
+  },
+  {
+    "id": "email-08",
+    "category": "email",
+    "description": "org subdomain",
+    "input": "Forward to admin@staging.example.org (synthetic)",
+    "expected": [
+      {
+        "type": "EMAIL",
+        "value": "admin@staging.example.org"
+      }
+    ]
+  },
+  {
+    "id": "mixed-01",
+    "category": "mixed",
+    "description": "phone + bank + order id + email (support ticket)",
+    "input": "ลูกค้าแจ้งว่าออเดอร์ ORD-20261201-7788 ยังไม่ได้รับของ เบอร์ติดต่อ 081-234-5678 อีเมล buyer1@example.com ขอคืนเงินเข้าบัญชีกสิกร 1234567890",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "081-234-5678"
+      },
+      {
+        "type": "EMAIL",
+        "value": "buyer1@example.com"
+      },
+      {
+        "type": "BANK_ACCT",
+        "value": "1234567890"
+      }
+    ]
+  },
+  {
+    "id": "mixed-02",
+    "category": "mixed",
+    "description": "ID + laser code (KYC ticket)",
+    "input": "KYC ticket #KYC-0042: เลขบัตร 1122334455668 เลขหลังบัตร JT1000123456 รอตรวจสอบ",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "1122334455668"
+      },
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "JT1000123456"
+      }
+    ]
+  },
+  {
+    "id": "mixed-03",
+    "category": "mixed",
+    "description": "pharmacy order: ID + phone + email",
+    "input": "ร้านยาตัวอย่าง: ใบสั่งยา RX-55120 ผู้ป่วยบัตร 3344556677884 โทร 0823456789 ส่งผลที่ pharma@demo.co.th",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "3344556677884"
+      },
+      {
+        "type": "PHONE",
+        "value": "0823456789"
+      },
+      {
+        "type": "EMAIL",
+        "value": "pharma@demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "mixed-04",
+    "category": "mixed",
+    "description": "fintech loan: ID + bank + phone + email",
+    "input": "Loan app LN-9981: applicant ID 7150001234567, disburse to SCB account 4071234567, phone +66 81 234 5678, email loan.test@example.com",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "7150001234567"
+      },
+      {
+        "type": "BANK_ACCT",
+        "value": "4071234567"
+      },
+      {
+        "type": "PHONE",
+        "value": "+66 81 234 5678"
+      },
+      {
+        "type": "EMAIL",
+        "value": "loan.test@example.com"
+      }
+    ]
+  },
+  {
+    "id": "mixed-05",
+    "category": "mixed",
+    "description": "e-commerce refund with PromptPay",
+    "input": "คำสั่งซื้อเลขที่ SO-2026-00456 ขอคืนเงินผ่าน PromptPay บัญชี 9876543210 ติดต่อ 091-234-5678",
+    "expected": [
+      {
+        "type": "BANK_ACCT",
+        "value": "9876543210"
+      },
+      {
+        "type": "PHONE",
+        "value": "091-234-5678"
+      }
+    ]
+  },
+  {
+    "id": "mixed-06",
+    "category": "mixed",
+    "description": "ticket with PII and hard-negative numbers",
+    "input": "Ticket INV-2026-1201 amount 1,250,000.00 บาท วันที่ 02/12/2569 ลูกค้าโทร 02-123-4567 อีเมล cs@demo.co.th รหัสไปรษณีย์ 10110",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "02-123-4567"
+      },
+      {
+        "type": "EMAIL",
+        "value": "cs@demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "mixed-07",
+    "category": "mixed",
+    "description": "bank branch ticket with three entities",
+    "input": "สาขาสยามทดสอบ: ลูกค้า 2050607080902 เปิดบัญชีกรุงไทย 6601234567 แจ้งเบอร์ 062-345-6789",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "2050607080902"
+      },
+      {
+        "type": "BANK_ACCT",
+        "value": "6601234567"
+      },
+      {
+        "type": "PHONE",
+        "value": "062-345-6789"
+      }
+    ]
+  },
+  {
+    "id": "mixed-08",
+    "category": "mixed",
+    "description": "English support, repeated phone",
+    "input": "Hi, my phone is 090-111-2233. Please call 090-111-2233 about tracking TH2026120145678, email me at jane.doe@example.com",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "090-111-2233"
+      },
+      {
+        "type": "PHONE",
+        "value": "090-111-2233"
+      },
+      {
+        "type": "EMAIL",
+        "value": "jane.doe@example.com"
+      }
+    ]
+  },
+  {
+    "id": "mixed-09",
+    "category": "mixed",
+    "description": "insurance claim: ID + laser + email",
+    "input": "เคลมประกัน CLM-77123: ผู้เอาประกัน 8400112233441 เลขหลังบัตร ME0-1234567-89 ส่งเอกสารที่ claims@demo.co.th",
+    "expected": [
+      {
+        "type": "THAI_ID",
+        "value": "8400112233441"
+      },
+      {
+        "type": "THAI_LASER_CODE",
+        "value": "ME0-1234567-89"
+      },
+      {
+        "type": "EMAIL",
+        "value": "claims@demo.co.th"
+      }
+    ]
+  },
+  {
+    "id": "mixed-10",
+    "category": "mixed",
+    "description": "multi-line ticket",
+    "input": "เรื่อง: ขอเปลี่ยนข้อมูล\nชื่อ: นายทดสอบ ตัวอย่าง\nโทร: 0861112233\nบัญชี: โอนเข้าบัญชี 1112223334 TTB\nอีเมล: test.user99@gmail.com",
+    "expected": [
+      {
+        "type": "PHONE",
+        "value": "0861112233"
+      },
+      {
+        "type": "BANK_ACCT",
+        "value": "1112223334"
+      },
+      {
+        "type": "EMAIL",
+        "value": "test.user99@gmail.com"
+      }
+    ]
+  },
+  {
+    "id": "hard_negative-01",
+    "category": "hard_negative",
+    "description": "all-nines 13-digit order number",
+    "input": "หมายเลขคำสั่งซื้อ 9999999999999 สถานะ: จัดส่งแล้ว",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-02",
+    "category": "hard_negative",
+    "description": "sequential 13-digit tracking",
+    "input": "Tracking number 1234567890123 is in transit.",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-03",
+    "category": "hard_negative",
+    "description": "EAN-13 barcode",
+    "input": "สินค้าบาร์โค้ด 8850123456789 มีสต็อก 20 ชิ้น",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-04",
+    "category": "hard_negative",
+    "description": "13-digit invoice ref with fail checksum",
+    "input": "เลขที่ใบแจ้งหนี้ 2026120100001 ครบกำหนด 30 วัน",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-05",
+    "category": "hard_negative",
+    "description": "13-digit starting with 0",
+    "input": "Shipment ref 0123456789012 dispatched",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-06",
+    "category": "hard_negative",
+    "description": "13-digit repeated 7s",
+    "input": "Batch lot 7777777777777 passed QC",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-07",
+    "category": "hard_negative",
+    "description": "14-digit number with 13-digit substring",
+    "input": "ใบเสร็จ 20261201123456 ออกให้แล้ว",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-08",
+    "category": "hard_negative",
+    "description": "15-digit tracking number",
+    "input": "Parcel 884000000000099 arrived at hub",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-09",
+    "category": "hard_negative",
+    "description": "16-digit card-like synthetic order",
+    "input": "Reference 4111111111111111 (test fixture, not a card)",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-10",
+    "category": "hard_negative",
+    "description": "bare 10-digit order number, no bank keyword",
+    "input": "หมายเลขออเดอร์ 7700123456 กำลังเตรียมสินค้า",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-11",
+    "category": "hard_negative",
+    "description": "bare 10-digit invoice ref",
+    "input": "Invoice ref 5500012345 was issued yesterday.",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-12",
+    "category": "hard_negative",
+    "description": "unix timestamp",
+    "input": "event_time=1764604800 logged by server",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-13",
+    "category": "hard_negative",
+    "description": "Buddhist-era date",
+    "input": "นัดหมายวันที่ 02/12/2569 เวลา 09:30 น.",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-14",
+    "category": "hard_negative",
+    "description": "ISO CE date",
+    "input": "Release scheduled for 2026-12-01 at 10:00 UTC",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-15",
+    "category": "hard_negative",
+    "description": "currency amount",
+    "input": "ยอดชำระ 1,250,000.00 บาท รวมภาษีแล้ว",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-16",
+    "category": "hard_negative",
+    "description": "postal code",
+    "input": "จัดส่งไปที่ กรุงเทพมหานคร 10110",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-17",
+    "category": "hard_negative",
+    "description": "12-char SKU, no laser context",
+    "input": "SKU AB1234567890 พร้อมส่ง",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-18",
+    "category": "hard_negative",
+    "description": "alphanumeric part number",
+    "input": "Part number XY9876543210 is back-ordered",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-19",
+    "category": "hard_negative",
+    "description": "plain Thai support sentence",
+    "input": "สวัสดีครับ ขอสอบถามเรื่องการคืนสินค้าภายใน 7 วันหน่อยครับ",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-20",
+    "category": "hard_negative",
+    "description": "plain English support sentence",
+    "input": "Hi, could you tell me how to reset my password? Thanks!",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-21",
+    "category": "hard_negative",
+    "description": "bank name without account number",
+    "input": "โอนเงินเข้า SCB หรือ กสิกร ได้ที่สาขาใดก็ได้",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-22",
+    "category": "hard_negative",
+    "description": "short number near bank keyword",
+    "input": "ยอดคงเหลือในบัญชี 1,250 บาท ณ วันที่ 01/12/2569",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-23",
+    "category": "hard_negative",
+    "description": "IP address and version",
+    "input": "Server 192.168.1.10 running v2.0.1 build 20261201",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-24",
+    "category": "hard_negative",
+    "description": "percentage and quantity",
+    "input": "ส่วนลด 15% เมื่อซื้อครบ 3 ชิ้น ราคา 299.00 บาท",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-25",
+    "category": "hard_negative",
+    "description": "time range and floor",
+    "input": "เปิดให้บริการ 09:00-18:00 น. ชั้น 12 อาคารตัวอย่าง",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-26",
+    "category": "hard_negative",
+    "description": "non-PII @ mention",
+    "input": "ทักได้ที่ @demo_shop ใน LINE หรือ Instagram",
+    "expected": []
+  },
+  {
+    "id": "hard_negative-27",
+    "category": "hard_negative",
+    "description": "13-digit with sep not ID, fail checksum",
+    "input": "Barcode 885-0123-45678-90 (not an ID)",
+    "expected": []
+  }
+]
