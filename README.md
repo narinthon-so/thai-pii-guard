@@ -78,6 +78,14 @@ Run `pnpm eval:check` (executed automatically on every push and PR in [`.github/
 | End-to-end restore check | **58 / 58** | `0 failures` | PASS |
 | Masking latency overhead (2,550 runs) | **0.006 ms p50 / 0.015 ms p95** | `<= 10 ms` | PASS |
 
+### Manual Live Smoke Test (Local Ollama `qwen2.5:1.5b`)
+
+Beyond the deterministic CI echo-mock gate, the proxy was verified end-to-end against a real local `qwen2.5:1.5b` model over HTTP (`http://127.0.0.1:11434/v1`) with all 5 Thai/EN entity types plus an invalid-checksum 13-digit order ID (`9999999999999`):
+
+- **Wire / log leaks:** `0 / 5` raw PII values sent upstream, `0` raw values or API keys in `pino` JSON logs (`x-pii-guard-output-check: pass`).
+- **Round-trip:** `qwen2.5:1.5b` preserved `<THAI_ID_1>`, `<THAI_LASER_CODE_1>`, `<PHONE_1>`, `<BANK_ACCT_1>`, and `<EMAIL_1>` verbatim in Thai (including repeated references), and all occurrences restored losslessly.
+- **Latency share:** `1.53 ms` cold mask vs `5,786 ms` local CPU inference (`0.026%` overhead; `168` prompt / `142` completion tokens).
+
 ## Quickstart
 
 ### Local (Node.js 22+ & pnpm)
@@ -112,11 +120,21 @@ docker run --rm -p 3000:3000 \
   thai-pii-guard
 ```
 
+### Local LLM via Ollama (no API key required)
+
+```bash
+ollama pull qwen2.5:1.5b
+UPSTREAM_BASE_URL=http://127.0.0.1:11434/v1 \
+PRIMARY_MODEL=qwen2.5:1.5b \
+UPSTREAM_TIMEOUT_MS=60000 \
+pnpm dev
+```
+
 ### Tests & Eval Commands
 
 ```bash
 pnpm typecheck    # TypeScript strict check
-pnpm test         # Unit, route (app.inject), telemetry & e2e tests (81 tests)
+pnpm test         # Unit, route (app.inject), telemetry & e2e tests (83 tests)
 pnpm eval         # Print detector, zero-leak & latency report
 pnpm eval:check   # Fail non-zero on any regression
 ```
