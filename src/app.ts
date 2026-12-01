@@ -41,6 +41,7 @@ const messageSchema = z.looseObject({
 const chatCompletionBodySchema = z.looseObject({
   model: z.string().optional(),
   messages: z.array(messageSchema).min(1),
+  user: z.string().optional(),
   temperature: z.number().optional(),
   max_tokens: z.number().optional(),
   stream: z.boolean().optional(),
@@ -146,9 +147,13 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
       const session = newSession();
 
       const maskStart = performance.now();
-      const maskedMessages = body.messages.map((m) =>
-        typeof m.content === 'string' ? { ...m, content: session.mask(m.content).masked } : m,
-      );
+      const maskedMessages = body.messages.map((m) => ({
+        ...m,
+        ...(typeof m.content === 'string' ? { content: session.mask(m.content).masked } : {}),
+        ...(typeof m.name === 'string' ? { name: session.mask(m.name).masked } : {}),
+      }));
+      const maskedUser =
+        typeof body.user === 'string' ? session.mask(body.user).masked : body.user;
       const maskMs = round2(performance.now() - maskStart);
 
       const entities: Partial<Record<EntityType, number>> = {};
@@ -162,7 +167,11 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
       }
 
       const modelRequested = body.model || config.primaryModel;
-      const payload = { ...body, messages: maskedMessages } as ChatCompletionRequest;
+      const payload = {
+        ...body,
+        messages: maskedMessages,
+        ...(maskedUser !== undefined ? { user: maskedUser } : {}),
+      } as ChatCompletionRequest;
 
       let upstream;
       try {

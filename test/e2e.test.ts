@@ -124,4 +124,36 @@ describe('end-to-end proxy with real Thai/EN detectors and masker', () => {
     expect(reply).toContain('111-2-33344-5');
     await app.close();
   });
+
+  it('masks PII in optional message.name and top-level user fields', async () => {
+    const { fetchImpl, capturedBodies } = createMockUpstreamFetch({ mode: 'echo' });
+    const app = buildApp({
+      config: {
+        upstreamBaseUrl: 'http://mock.upstream/v1',
+        upstreamApiKey: 'sk-test',
+        primaryModel: 'openai/gpt-4o-mini',
+        logLevel: 'silent',
+      },
+      fetchImpl,
+    });
+
+    const res = await app.inject({
+      method: 'POST',
+      url: '/v1/chat/completions',
+      payload: {
+        user: 'customer@demo.co.th',
+        messages: [
+          { role: 'user', name: '089-123-4567', content: 'สวัสดีครับ' },
+        ],
+      },
+    });
+
+    expect(res.statusCode).toBe(200);
+    const upstreamJson = JSON.stringify(capturedBodies[0]);
+    expect(upstreamJson).not.toContain('customer@demo.co.th');
+    expect(upstreamJson).not.toContain('089-123-4567');
+    expect(upstreamJson).toContain('<EMAIL_1>');
+    expect(upstreamJson).toContain('<PHONE_1>');
+    await app.close();
+  });
 });
